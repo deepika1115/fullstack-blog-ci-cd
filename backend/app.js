@@ -1,5 +1,6 @@
 const express = require('express')
 const mongoose = require('mongoose')
+const path = require('path')
 
 const { MONGODB_URI } = require('./utils/config')
 const loginRouter = require('./controllers/login')
@@ -27,6 +28,8 @@ if (process.env.NODE_ENV === 'test') {
   const testingRouter = require('./controllers/testing')
   app.use('/api/testing', testingRouter)
 }
+
+app.use(express.static(path.join(__dirname, "../frontend/dist")))
 
 app.use(middleware.unknownEndpoint)
 app.use(middleware.errorHandler)
